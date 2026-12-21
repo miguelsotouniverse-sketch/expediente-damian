@@ -1,6 +1,96 @@
 {
  "plantillas": [
   {
+   "id": "preoperatoria",
+   "nombre": "Preoperatoria — lo que se toma antes de la cirugía",
+   "momento": "pre",
+   "procedimiento": "",
+   "conFechaCirugia": true,
+   "coincide": [],
+   "sufijoTitulo": " — antes de la cirugía",
+   "paraPaciente": "Surta estos medicamentos HOY y tómelos como dice arriba. Al salir de la cirugía se le entregará otra receta: estos mismos medicamentos vuelven a aparecer ahí porque se siguen tomando, NO son dosis adicionales.",
+   "preguntas": [
+    {
+     "id": "co2",
+     "etiqueta": "El procedimiento incluye láser CO₂",
+     "tipo": "sino",
+     "obligatoria": true,
+     "enPie": true,
+     "pieSi": "con láser CO₂",
+     "pieNo": "sin láser CO₂",
+     "ayuda": "Decide si la receta lleva el valaciclovir. La profilaxis antiviral es del láser ablativo y empieza el día ANTES del procedimiento: si se contesta tarde, ya no sirve. Sin láser, ese renglón no aplica."
+    }
+   ],
+   "medicamentos": [
+    {
+     "hoja": "general",
+     "nombre": "Amlodipino 5 mg, tabletas.",
+     "indicacion": "Tomar 1 tableta vía oral cada 24 horas durante 10 días. La primera tableta se toma la MAÑANA ANTERIOR a la cirugía y de ahí en adelante una cada día, a la misma hora. Sirve para mantener su presión estable, que es lo que evita que se acumule sangre bajo la piel. No la suspenda porque se sienta bien ni porque su presión salga normal: es justamente lo que la mantiene normal. Si la cifra de arriba baja de 90, lo primero que se suspende es el metoprolol, no éste; si en la siguiente toma sigue por debajo de 90, entonces suspenda también el amlodipino y avísenos. Este medicamento volverá a aparecer en la receta que se le entrega al salir: es el MISMO tratamiento, no una dosis adicional. No compre otra caja ni duplique la toma.",
+     "cantidad": "10 tabletas",
+     "duracion": "10 días, desde la mañana anterior",
+     "horario": {
+      "n": "Amlodipino",
+      "h": [
+       "08:00"
+      ]
+     }
+    },
+    {
+     "hoja": "general",
+     "nombre": "Valaciclovir 500 mg, tabletas.",
+     "indicacion": "Tomar 1 tableta vía oral cada 12 horas durante 10 días, empezando el día ANTES del procedimiento. No la suspenda aunque la piel se vea bien: sirve para evitar que brote herpes sobre la piel tratada con láser, que es la complicación más frecuente de este tratamiento. Este medicamento volverá a aparecer en la receta que se le entrega al salir: es el MISMO tratamiento, no una dosis adicional. No compre otra caja ni duplique la toma.",
+     "cantidad": "20 tabletas",
+     "duracion": "10 días",
+     "horario": {
+      "n": "Valaciclovir",
+      "h": [
+       "08:00",
+       "20:00"
+      ]
+     },
+     "si": {
+      "co2": true
+     }
+    }
+   ],
+   "profilaxis": [],
+   "profilaxisNota": "",
+   "avisos": [
+    {
+     "si": {},
+     "tono": "ojo",
+     "texto": "Esta receta se entrega ANTES de la cirugía, para que la paciente surta y empiece a tiempo. Sus dos renglones vuelven a aparecer en la receta posoperatoria: dígaselo al entregarla, para que no compre dos cajas ni duplique la dosis del antihipertensivo."
+    },
+    {
+     "si": {
+      "co2": true
+     },
+     "tono": "",
+     "texto": "Valaciclovir desde el día ANTERIOR al procedimiento. Si la paciente lo empieza el mismo día, la profilaxis ya perdió su ventana."
+    },
+    {
+     "si": {
+      "co2": false
+     },
+     "tono": "",
+     "texto": "Sin láser CO₂: sólo el amlodipino. Si el plan cambia y se agrega láser, hay que reimprimir esta receta a tiempo."
+    }
+   ],
+   "alarma": [
+    {
+     "t": "Presión por debajo de 90 en la cifra de arriba, mareo al ponerse de pie o desmayo después de tomar el amlodipino."
+    },
+    {
+     "t": "Cualquier reacción a un medicamento: ronchas, comezón, hinchazón de labios o lengua, o dificultad para respirar."
+    },
+    {
+     "t": "Si le brota un fuego labial o una lesión en la piel del rostro antes de la cirugía, avísenos ANTES de venir."
+    }
+   ],
+   "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
+   "version": "9d7f2118"
+  },
+  {
    "id": "deep_plane",
    "nombre": "Deep Plane Facelift",
    "coincide": [
@@ -322,12 +412,12 @@
     {
      "hoja": "general",
      "nombre": "Pirfenidona 8 % / dialil óxido de disulfuro modificado, gel tópico (Kitoscell Q®), tubo de 40 g.",
-     "indicacion": "Aplicar una capa delgada sobre las heridas 3 veces al día, después de limpiarlas, del día 8 al día 14 posoperatorio. Sólo sobre las heridas. Empieza al retirarse la venda.",
+     "indicacion": "Aplicar una capa delgada sobre las heridas 3 veces al día, después de limpiarlas, del día 3 al día 14 posoperatorio. Sólo sobre las heridas.",
      "cantidad": "1 tubo de 40 g",
-     "duracion": "Días 8 a 14",
+     "duracion": "Días 3 a 14",
      "horario": {
       "n": "Kitoscell Q en heridas",
-      "t": "Mañana, tarde y noche (días 8 a 14)"
+      "t": "Mañana, tarde y noche (días 3 a 14)"
      }
     },
     {
@@ -511,7 +601,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "1182ee39"
+   "version": "9579c80e",
+   "momento": "post"
   },
   {
    "id": "lifting_ceja",
@@ -837,12 +928,12 @@
     {
      "hoja": "general",
      "nombre": "Pirfenidona 8 % / dialil óxido de disulfuro modificado, gel tópico (Kitoscell Q®), tubo de 40 g.",
-     "indicacion": "Aplicar una capa delgada sobre las heridas 3 veces al día, después de limpiarlas, del día 8 al día 14 posoperatorio. Sólo sobre las heridas. Empieza al retirarse la venda.",
+     "indicacion": "Aplicar una capa delgada sobre las heridas 3 veces al día, después de limpiarlas, del día 3 al día 14 posoperatorio. Sólo sobre las heridas.",
      "cantidad": "1 tubo de 40 g",
-     "duracion": "Días 8 a 14",
+     "duracion": "Días 3 a 14",
      "horario": {
       "n": "Kitoscell Q en heridas",
-      "t": "Mañana, tarde y noche (días 8 a 14)"
+      "t": "Mañana, tarde y noche (días 3 a 14)"
      }
     },
     {
@@ -1026,7 +1117,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "5127faad"
+   "version": "e6f81c02",
+   "momento": "post"
   },
   {
    "id": "body360",
@@ -1190,13 +1282,13 @@
     {
      "hoja": "general",
      "nombre": "Rivaroxabán 10 mg, tabletas.",
-     "indicacion": "Tomar 1 tableta vía oral cada 24 horas durante 10 días, a la misma hora. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
+     "indicacion": "Tomar 1 tableta vía oral cada 24 horas a las 8:00 p.m., durante 10 días. La primera tableta se toma 24 horas después de la inyección de Clexane. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
      "cantidad": "10 tabletas",
      "duracion": "10 días",
      "horario": {
       "n": "Rivaroxabán",
       "h": [
-       "08:00"
+       "20:00"
       ]
      }
     },
@@ -1503,11 +1595,12 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "9eba5514",
+   "version": "cbfe7a41",
    "requiere": [
     "lipoescultura",
     "body"
-   ]
+   ],
+   "momento": "post"
   },
   {
    "id": "lipoescultura",
@@ -1660,13 +1753,13 @@
     {
      "hoja": "general",
      "nombre": "Rivaroxabán 10 mg, tabletas.",
-     "indicacion": "Tomar 1 tableta vía oral cada 24 horas durante 10 días, a la misma hora. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
+     "indicacion": "Tomar 1 tableta vía oral cada 24 horas a las 8:00 p.m., durante 10 días. La primera tableta se toma 24 horas después de la inyección de Clexane. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
      "cantidad": "10 tabletas",
      "duracion": "10 días",
      "horario": {
       "n": "Rivaroxabán",
       "h": [
-       "08:00"
+       "20:00"
       ]
      }
     },
@@ -1973,7 +2066,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "75ade6c7"
+   "version": "13da0f98",
+   "momento": "post"
   },
   {
    "id": "ribxcar",
@@ -2387,7 +2481,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "8ab4abb1"
+   "version": "5835d38c",
+   "momento": "post"
   },
   {
    "id": "body360_ribxcar",
@@ -2535,13 +2630,13 @@
     {
      "hoja": "general",
      "nombre": "Rivaroxabán 10 mg, tabletas.",
-     "indicacion": "Tomar 1 tableta vía oral cada 24 horas durante 10 días, a la misma hora. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
+     "indicacion": "Tomar 1 tableta vía oral cada 24 horas a las 8:00 p.m., durante 10 días. La primera tableta se toma 24 horas después de la inyección de Clexane. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
      "cantidad": "10 tabletas",
      "duracion": "10 días",
      "horario": {
       "n": "Rivaroxabán",
       "h": [
-       "08:00"
+       "20:00"
       ]
      }
     },
@@ -2888,11 +2983,12 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "2a807c81",
+   "version": "a1dd6928",
    "requiere": [
     "lipoescultura",
     "ribxcar"
-   ]
+   ],
+   "momento": "post"
   },
   {
    "id": "mastopexia",
@@ -3395,7 +3491,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "919eee75"
+   "version": "e34fff5d",
+   "momento": "post"
   },
   {
    "id": "reduccion_mamaria",
@@ -3900,7 +3997,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "360ff863"
+   "version": "db6b48c2",
+   "momento": "post"
   },
   {
    "id": "mamoplastia_aumento",
@@ -4404,7 +4502,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "5b1897b8"
+   "version": "7da93d3d",
+   "momento": "post"
   },
   {
    "id": "cambio_implantes",
@@ -4914,7 +5013,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "9bd8f957"
+   "version": "ec092b3a",
+   "momento": "post"
   },
   {
    "id": "cuerpo_combinada",
@@ -5082,13 +5182,13 @@
     {
      "hoja": "general",
      "nombre": "Rivaroxabán 10 mg, tabletas.",
-     "indicacion": "Tomar 1 tableta vía oral cada 24 horas durante 10 días, a la misma hora. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
+     "indicacion": "Tomar 1 tableta vía oral cada 24 horas a las 8:00 p.m., durante 10 días. La primera tableta se toma 24 horas después de la inyección de Clexane. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
      "cantidad": "10 tabletas",
      "duracion": "10 días",
      "horario": {
       "n": "Rivaroxabán",
       "h": [
-       "08:00"
+       "20:00"
       ]
      }
     },
@@ -5454,11 +5554,12 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "39b8b054",
+   "version": "c0d09e01",
    "requiere": [
     "abdominoplastia",
     "mastopexia"
-   ]
+   ],
+   "momento": "post"
   },
   {
    "id": "abdominoplastia",
@@ -5613,13 +5714,13 @@
     {
      "hoja": "general",
      "nombre": "Rivaroxabán 10 mg, tabletas.",
-     "indicacion": "Tomar 1 tableta vía oral cada 24 horas durante 10 días, a la misma hora. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
+     "indicacion": "Tomar 1 tableta vía oral cada 24 horas a las 8:00 p.m., durante 10 días. La primera tableta se toma 24 horas después de la inyección de Clexane. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
      "cantidad": "10 tabletas",
      "duracion": "10 días",
      "horario": {
       "n": "Rivaroxabán",
       "h": [
-       "08:00"
+       "20:00"
       ]
      }
     },
@@ -5929,7 +6030,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "78f080a5"
+   "version": "9520a11b",
+   "momento": "post"
   },
   {
    "id": "blefaroplastia",
@@ -6376,7 +6478,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "e8a58f1c"
+   "version": "57175548",
+   "momento": "post"
   },
   {
    "id": "rino_blefaro",
@@ -6888,11 +6991,12 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "3964decc",
+   "version": "e7e23f8b",
    "requiere": [
     "rinoplastia",
     "blefaro"
-   ]
+   ],
+   "momento": "post"
   },
   {
    "id": "rinoplastia",
@@ -7370,7 +7474,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "98b23c2a"
+   "version": "e74e5d86",
+   "momento": "post"
   },
   {
    "id": "lipo_rino",
@@ -7550,13 +7655,13 @@
     {
      "hoja": "general",
      "nombre": "Rivaroxabán 10 mg, tabletas.",
-     "indicacion": "Tomar 1 tableta vía oral cada 24 horas durante 10 días, a la misma hora. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
+     "indicacion": "Tomar 1 tableta vía oral cada 24 horas a las 8:00 p.m., durante 10 días. La primera tableta se toma 24 horas después de la inyección de Clexane. No la suspenda por su cuenta ni tome aspirina ni antiinflamatorios que no estén en esta receta.",
      "cantidad": "10 tabletas",
      "duracion": "10 días",
      "horario": {
       "n": "Rivaroxabán",
       "h": [
-       "08:00"
+       "20:00"
       ]
      }
     },
@@ -7899,11 +8004,12 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "08776b95",
+   "version": "ba6f264c",
    "requiere": [
     "lipoescultura",
     "rinoplastia"
-   ]
+   ],
+   "momento": "post"
   },
   {
    "id": "mentoplastia",
@@ -8169,7 +8275,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "bbb3739a"
+   "version": "88ff06c0",
+   "momento": "post"
   },
   {
    "id": "aloplastia",
@@ -8435,7 +8542,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "1cc42eaa"
+   "version": "c9a0e450",
+   "momento": "post"
   },
   {
    "id": "implantes_pomulo",
@@ -8718,7 +8826,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "3296c996"
+   "version": "fdc368e8",
+   "momento": "post"
   },
   {
    "id": "facial_combinada",
@@ -9339,11 +9448,12 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "f3ca3036",
+   "version": "0d6ce847",
    "requiere": [
     "deep plane",
     "blefaro"
-   ]
+   ],
+   "momento": "post"
   },
   {
    "id": "deep_plane_co2",
@@ -9927,11 +10037,12 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "e96460f6",
+   "version": "878ac982",
    "requiere": [
     "deep plane",
     "co2"
-   ]
+   ],
+   "momento": "post"
   },
   {
    "id": "eco2",
@@ -10070,7 +10181,8 @@
    ],
    "alarma": [],
    "horaNota": "",
-   "version": "aa5f965e"
+   "version": "dbf7b5cf",
+   "momento": "post"
   },
   {
    "id": "morpheus8",
@@ -10174,7 +10286,8 @@
    ],
    "alarma": [],
    "horaNota": "",
-   "version": "565d9d1e"
+   "version": "4a2edacd",
+   "momento": "post"
   },
   {
    "id": "cellfina",
@@ -10411,7 +10524,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "224da762"
+   "version": "c088711d",
+   "momento": "post"
   },
   {
    "id": "nanofat",
@@ -10706,7 +10820,8 @@
    "alarma": [],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
    "profilaxisNota": "Repetir si la cirugía pasa de 4 h (cefazolina) o de 6 h (clindamicina).",
-   "version": "ffd23891"
+   "version": "05296ac1",
+   "momento": "post"
   },
   {
    "id": "endolift",
@@ -10865,7 +10980,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "95189146"
+   "version": "ae82df3e",
+   "momento": "post"
   },
   {
    "id": "endolift_co2",
@@ -11127,12 +11243,13 @@
     }
    ],
    "horaNota": "",
-   "version": "e59e0fcd",
+   "version": "d15bf584",
    "requiere": [
     "endolift",
     "facial",
     "co2"
-   ]
+   ],
+   "momento": "post"
   },
   {
    "id": "otoplastia",
@@ -11567,7 +11684,8 @@
     }
    ],
    "horaNota": "Si la paciente está dormida, no la despierten: que tome esa dosis al despertar y continúe el horario.",
-   "version": "7f595d1e"
+   "version": "df12174c",
+   "momento": "post"
   }
  ],
  "hojas": [
@@ -11611,6 +11729,6 @@
   "22:00",
   "24:00"
  ],
- "version": "01f5c480ee534e40",
- "generado": "2026-12-20"
+ "version": "2279a39712746919",
+ "generado": "2026-12-21"
 }
